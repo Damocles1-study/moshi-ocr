@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨识 · 离线手写识别</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="proof.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="nav wrap">
+<a href="#home" class="brand"><img src="mark.svg" alt=""><b>墨识</b><span>MOSHI</span></a>
+<nav><a href="#home">产品概览</a><a href="#method">识别原理</a><a href="#archive">笔迹档案</a></nav>
+<a class="pill dark small" href="#studio">进入工作台 <i data-icon="ne"></i></a>
+</div></header>
+<main id="home">
+<section class="hero">
+  <div class="art">
+    <img class="land" src="hero.png" alt="水墨山间的书法永字">
+    <svg class="leaders" preserveAspectRatio="none" viewBox="0 0 1672 941" aria-hidden="true">
+      <path d="M1121 131L1058 77H934 M1161 278L1239 200H1350 M1323 553L1413 489H1510"/>
+      <g stroke="none" fill="#98321f" font-size="21" font-family="Songti SC" font-weight="600"><text x="896" y="85">点</text><text x="1365" y="208">横折钩</text><text x="1524" y="497">捺</text></g>
+    </svg>
+    <button class="dot d1" data-tip="侧锋落笔，向右下顿，回锋收住。" aria-label="点的写法"><span>点</span></button>
+    <button class="dot d2" data-tip="横向行笔，折锋向下，出钩向左上。" aria-label="横折钩的写法"><span>横折钩</span></button>
+    <button class="dot d3" data-tip="落笔轻，行笔渐重，铺毫后平出。" aria-label="捺的写法"><span>捺</span></button>
+  </div>
+  <div class="wrap heroInner">
+    <div class="pitch">
+      <div class="eyebrow">离线手写文字识别</div>
+      <h1>见字如面，<br>落笔成文<span>。</span></h1>
+      <p>从笔画到语境，读懂手写的中文、英文和数学符号，转为可编辑、可复制的文字。</p>
+      <div class="actions"><a class="pill red" href="#studio">开始识别 <i data-icon="right"></i></a>
+      <button class="play" id="watch"><i data-icon="play"></i>观看演示</button></div>
+    </div>
+    <a class="scroll" href="#method"><i data-icon="down"></i>向下探索</a>
+  </div>
+</section>
+<section id="method" class="wrap section">
+  <div class="eyebrow">识别原理</div>
+  <h2>一笔一画，如何成为文字？</h2>
+  <div class="explain">
+    <div class="steps">
+      <button class="active"><em>01</em>分离墨迹<small>在行内定位字符，沿墨迹稀疏处切分，去除纸张的底色。</small></button>
+      <button><em>02</em>拆解字形<small>为相连的墨迹分色，再提取骨架、端点与交叉点。</small></button>
+      <button><em>03</em>还原语境<small>对照单字与整行的候选结果，通过本机中英文词典复核。</small></button>
+      <button><em>04</em>记住笔迹<small>保存改过的字，让相似字形有据可查。为样本命名，比较书写风格。</small></button>
+    </div>
+    <div class="stage"></div>
+  </div>
+</section>
+<section class="closing"><i data-icon="lock"></i><h2>留在你的 Mac 上。</h2><p>全程离线识别，原图只在本机处理。笔迹样本由你选择保存或删除。</p>
+<a href="#studio" class="pill dark">打开工作台 <i data-icon="ne"></i></a></section>
+</main>
+<main id="studio" hidden class="wrap page">
+  <div class="title"><h2>识别工作台</h2><span class="local"><i data-icon="lock"></i>本机离线处理</span><button id="reset" class="outline" hidden>更换图片</button></div>
+  <input type="file" accept="image/*" id="file" hidden>
+  <section id="empty">
+    <div id="drop">
+      <i data-icon="scan"></i>
+      <h3>放入一张手写图片</h3><p>拖放到这里，或按 ⌘ V 粘贴图片</p>
+      <button class="pill red" id="browse">选择图片 <i data-icon="plus"></i></button>
+      <small>建议使用正向、横排的 JPG 或 PNG 图片，最大 25 MB</small>
+    </div>
+    <h4>用样张试试</h4>
+    <div class="examples">
+      <button data-src="draft"><img src="draft.png" alt=""><span>修改稿<small>删除线与分段</small></span><i data-icon="ne"></i></button>
+      <button data-src="note"><img src="note.png" alt=""><span>中英随笔<small>AI 合成手写样张</small></span><i data-icon="ne"></i></button>
+      <button data-src="poem"><img src="poem.png" alt=""><span>古诗摘录<small>手写字体排版</small></span><i data-icon="ne"></i></button>
+      <button data-src="math"><img src="math.png" alt=""><span>基础算式<small>印刷体排版</small></span><i data-icon="ne"></i></button>
+    </div>
+  </section>
+  <section id="busy" hidden><div class="loader"><img alt="待识别图片"></div><h3>正在提取墨迹与文字…</h3></section>
+  <section id="result" hidden>
+    <div class="panes">
+      <div class="panel">
+        <div class="bar">原图定位 <button id="crop" aria-pressed="false">框选重读</button><button id="boxes">隐藏字框</button><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button></div>
+        <div class="viewport"><div id="sheet"><img id="original" alt="原始手稿"><div id="marks"></div><div id="regions"></div><div id="rubber" hidden></div></div></div>
+        <div class="caption" id="guide">点击字框查看拆解 · 框选单行可重读、合并或补字</div>
+      </div>
+      <div class="panel">
+        <div class="bar">识别文字<span id="metrics"></span><button id="copy"><i data-icon="copy"></i>复制</button></div>
+        <div class="compose">
+          <div class="modes" aria-label="排版方式"><button data-mode="lines">原行</button><button data-mode="article">文章</button><button data-mode="flow">连排</button></div>
+          <button id="back" disabled>撤回</button><button id="undo">还原识别稿</button>
+        </div>
+        <textarea id="output" spellcheck="false" aria-label="可编辑的识别文字"></textarea>
+        <div class="bar bottom"><span id="total"></span><button id="format" hidden>整理算式</button><button id="report">JSON ↓</button><button id="download">TXT ↓</button><button id="word">Word ↓</button></div>
+      </div>
+    </div>
+    <section class="panel proof">
+      <div class="bar">稿面复核<span id="issueCount"></span><button id="toggleProof">展开</button></div>
+      <div id="issues"></div>
+    </section>
+    <section class="panel trace">
+      <div class="bar">单字复核<button id="doubts"></button></div>
+      <div id="tokens"></div>
+      <div id="inspector"></div>
+    </section>
+    <section class="panel compare">
+      <div class="bar">笔迹比对 <a href="#archive">管理档案 ↗</a></div>
+      <div id="matches"></div>
+      <form id="save"><input maxlength="32" required placeholder="书写者或风格名称" aria-label="书写者或风格名称"><button class="pill dark small">存入笔迹档案</button></form>
+    </section>
+  </section>
+</main>
+<main id="archive" hidden class="wrap page">
+  <div class="title"><h2>笔迹档案</h2><span class="local"><i data-icon="lock"></i>仅保存在本机</span></div>
+  <div class="panel records"><div class="bar">书写样本</div><div id="entries"></div></div>
+  <p class="hint">按名称归类。每份样本仅保留风格特征、字数和日期。比对受书写内容与拍摄条件影响，不能据此确认身份。</p>
+  <div class="panel records"><div class="bar">校字记忆 <button id="forget">清空记忆</button></div><div id="memory"></div></div>
+  <p class="hint">单字校正会保存字形缩略特征与改字记录，供下次识别时参考。清除本应用的站点数据也会删除以上记录。</p>
+</main>
+<footer class="wrap"><span>墨识　 MOSHI</span><small>离线手写识别　 /　 1.1</small></footer>
+<dialog id="film"><button class="close" aria-label="关闭演示">×</button><div class="frame"></div><div class="transport"><button id="pause">暂停</button><input type="range" min="0" max="16000" value="0" aria-label="演示进度"><span>00 / 16 s</span><a href="#studio">亲自试试 ↗</a></div></dialog>
+<dialog id="patch">
+  <div class="patchHead"><h3>局部重读</h3><button class="close" aria-label="关闭选区">×</button></div>
+  <div class="preview"><canvas></canvas></div>
+  <p id="evidence"></p><div id="choices" class="candidates"></div>
+  <form id="patchForm">
+    <label>写入位置<select id="destination"><option value="region">按原图位置</option><option value="caret">替换正文选区或插入光标处</option></select></label>
+    <div id="where"></div>
+    <label>校对文字<input id="replacement" maxlength="150" placeholder="留空可排除此处文字" autocomplete="off"></label>
+    <div class="patchFoot"><button type="button" id="omit">排除所选文字</button><button class="pill dark small">应用修改</button></div>
+  </form>
+</dialog>
+<dialog id="confirm"><h3></h3><p></p><form method="dialog" class="actions"><button value="cancel">取消</button><button value="yes" class="pill dark small">确认</button></form></dialog>
+<div id="toast" role="status"></div>
+</body></html>

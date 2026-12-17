@@ -1,0 +1,38 @@
+{
+  "platform": "arm64",
+  "results": [
+    {
+      "file": "note.png",
+      "ms": 760,
+      "review": 0,
+      "text": "见字如面。\n今天的风，带着春天的气息。\nA little light in the morning.\n12+8=20",
+      "reference": "见字如面。\n今天的风，带着春天的气息。\nA little light in the morning.\n12 + 8 = 20",
+      "characters": 62,
+      "edits": 4,
+      "normalizedLength": 50,
+      "normalizedEdits": 0
+    },
+    {
+      "file": "poem.png",
+      "ms": 925,
+      "review": 1,
+      "text": "山中一夜雨，树杪百重泉。\n清晨入古寺，初日照高林。\n曲径通幽处，禅房花木深。",
+      "reference": "山中一夜雨，树杪百重泉。\n清晨入古寺，初日照高林。\n曲径通幽处，禅房花木深。",
+      "characters": 38,
+      "edits": 0,
+      "normalizedLength": 36,
+      "normalizedEdits": 0
+    },
+    {
+      "file": "math.png",
+      "ms": 428,
+      "review": 0,
+      "text": "12+8=20\n9-3=6\n3×4=12\n8÷2=4\nx +y = 5\n5> 2\nHello, World!",
+      "reference": "12 + 8 = 20\n9 − 3 = 6\n3 × 4 = 12\n8 ÷ 2 = 4\nx + y = 5\n5 > 2\nHello, World!",
+      "characters": 72,
+      "edits": 19,
+      "normalizedLength": 43,
+      "normalizedEdits": 0
+    }
+  ]
+}

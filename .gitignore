@@ -1,0 +1,15 @@
+.venv/
+build/
+*.app/
+__pycache__/
+.DS_Store
+.env*
+*.zip
+*.docx
+*.csv
+input/
+output/
+private/
+docs/项目说明.md
+
+node_modules/
